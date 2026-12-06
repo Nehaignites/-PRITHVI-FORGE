@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HydroTech Control Panel</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf4f4;
+            margin: 0;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #087e8b;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 25px;
+        }
+
+        button {
+            width: 105px;
+            height: 55px;
+            margin: 5px;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .movement {
+            background: #087e8b;
+            color: white;
+        }
+
+        .stop {
+            background: #d62828;
+            color: white;
+        }
+
+        .conveyor-on {
+            background: #f4a261;
+            color: black;
+        }
+
+        .conveyor-off {
+            background: #555;
+            color: white;
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f5f5;
+            border-radius: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>HYDROTECH</h1>
+
+        <p class="subtitle">
+            Water-Surface Waste Collection Robot
+        </p>
+
+        <h3>Robot Movement</h3>
+
+        <div>
+            <button class="movement"
+                onclick="sendCommand('forward', 'Moving Forward')">
+                Forward
+            </button>
+        </div>
+
+        <div>
+            <button class="movement"
+                onclick="sendCommand('left', 'Turning Left')">
+                Left
+            </button>
+
+            <button class="stop"
+                onclick="sendCommand('stop', 'Robot Stopped')">
+                Stop
+            </button>
+
+            <button class="movement"
+                onclick="sendCommand('right', 'Turning Right')">
+                Right
+            </button>
+        </div>
+
+        <div>
+            <button class="movement"
+                onclick="sendCommand('backward', 'Moving Backward')">
+                Backward
+            </button>
+        </div>
+
+        <h3>Conveyor Control</h3>
+
+        <button class="conveyor-on"
+            onclick="sendCommand('conveyor/on', 'Conveyor ON')">
+            Conveyor ON
+        </button>
+
+        <button class="conveyor-off"
+            onclick="sendCommand('conveyor/off', 'Conveyor OFF')">
+            Conveyor OFF
+        </button>
+
+        <div id="status">
+            Status: Ready
+        </div>
+
+    </div>
+
+    <script>
+
+        function sendCommand(command, message) {
+
+            fetch('/' + command)
+
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Command failed");
+                    }
+
+                    return response.text();
+
+                })
+
+                .then(data => {
+
+                    document.getElementById("status").innerText =
+                        "Status: " + message;
+
+                })
+
+                .catch(error => {
+
+                    document.getElementById("status").innerText =
+                        "Status: Connection error";
+
+                    console.error(error);
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
